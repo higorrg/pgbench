@@ -1,0 +1,39 @@
+run_id: 20261129-2223
+data: 2026-11-29T22:23:40-03:00
+targets: pgrust postgres iris
+minutes_per_target: 120
+cooldown_s: 300
+
+## host
+kernel: Linux 7.2.15-76070215-generic x86_64
+cpus: 8
+model name	: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
+Mem.:          7,7Gi       2,8Gi       1,9Gi       571Mi       4,1Gi       4,8Gi
+docker: 29.10.1
+compose: 5.8.1
+
+## .env
+# Parâmetros do experimento (iguais para pgrust, postgres e IRIS)
+PGBENCH_SCALE=10        # 10 agências, 100 tellers, 1.000.000 contas (~160 MB)
+TOTAL_MINUTES=120       # duração da simulação
+BASE_RPS=300            # taxa de chegada base (req/s)
+PEAK_RPS=500            # taxa nos dois picos
+DB_CPUS=2               # limite de CPU do container do banco
+DB_MEMORY=2g            # limite de memória do container do banco
+DB_POOL_SIZE=8          # conexões no pool do backend (IRIS Community limita a 8; igual para os 3)
+BACKEND_CPUS=3
+SIMULATOR_CPUS=1.5
+DB_PASSWORD=secret
+DB_HOST_PORT=55432      # porta no host para acessar o banco em execução
+
+## imagens
+gcr.io/cadvisor/cadvisor:v0.55.1 gcr.io/cadvisor/cadvisor@sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57
+grafana/grafana:12.4.16 grafana/grafana@sha256:982fa6bf18cc38280a30bf08c3b673486067d4805b25a9d4756688a689a993c7
+grafana/grafana-image-renderer:v5.12.10 grafana/grafana-image-renderer@sha256:a7970b826f6e477461e02bf5463d92634e9ad27d525e4e50296978a2e592d2d7
+grafana/k6:1.8.3 grafana/k6@sha256:2cd9cd09e4119340a122aaf06f30cf3009c19db23b87954909fba0d3eda58e08
+intersystems/iris-community:2026.1 intersystems/iris-community@sha256:c57b65b2b454494091e7b3e49f6a53b3335f40adf475bcfcee0866083f35a7c2
+malisper/pgrust:v0.4-beta malisper/pgrust@sha256:62e3ab08273d85716b17cf594265077774ea017bf7ed1a541634be243bced6a0
+pgbench-backend:latest pgbench-backend@sha256:91f2d66558c1d72f554c53851c67bf0f6e993bf2997396ed462dc650fcacf0a0
+postgres:18.7 postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+prometheuscommunity/postgres-exporter:v0.20.1 prometheuscommunity/postgres-exporter@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e
+prom/prometheus:v3.15.1 prom/prometheus@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2

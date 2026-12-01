@@ -1,0 +1,302 @@
+[2026-11-29 08:59:01] subindo monitoramento
+ Container pgbench-cadvisor Running 
+ Container pgbench-grafana Running 
+ Volume pgbench-lab_prometheus-data Creating 
+ Volume pgbench-lab_prometheus-data Created 
+ Container pgbench-prometheus Creating 
+ Container pgbench-prometheus Created 
+ Container pgbench-prometheus Starting 
+ Container pgbench-prometheus Started 
+[2026-11-29 08:59:02] parando experimento anterior (postgres), se existir
+Going to remove pgbench-backend, pgbench-exporter-postgres, pgbench-init-postgres, pgbench-simulator
+[2026-11-29 08:59:02] subindo pgrust + init (pgbench -i) + backend + simulador
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 539B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#7 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 806B done
+#6 DONE 0.0s
+
+#9 [stage-1 3/7] WORKDIR /app
+#9 CACHED
+
+#10 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [build 5/6] COPY src ./src
+#11 CACHED
+
+#12 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#12 CACHED
+
+#13 [build 6/6] RUN mvn -B -q package -DskipTests
+#13 CACHED
+
+#14 [build 2/6] WORKDIR /src
+#14 CACHED
+
+#15 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#15 CACHED
+
+#16 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#16 CACHED
+
+#17 [build 3/6] COPY pom.xml .
+#17 CACHED
+
+#18 [build 4/6] RUN mvn -B -q dependency:go-offline
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:a01aaaf888a93308c79b5d26ddfed7a6f8e5d7bfb15ac9ed96f134c5257e460f done
+#20 exporting config sha256:7ca9ee450e8297a5a9dde5b73127db71c821d326c0011f1a127eab28a851a95e done
+#20 exporting attestation manifest sha256:f79a5b4cb932164665438868cfc0b32af0f38d2576711e5af8967f9cb8cb2b5b 0.0s done
+#20 exporting manifest list sha256:bc8275e16a1d10e77758e156b1384137b4aee7bf7b3d5c54546d0e76e5a47718 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest 0.0s done
+#20 DONE 0.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+ Container pgbench-db-pgrust Recreate 
+ Container pgbench-db-pgrust Recreated 
+ Container pgbench-init-pgrust Recreate 
+ Container pgbench-init-pgrust Recreated 
+ Container pgbench-exporter-pgrust Recreate 
+ Container pgbench-backend Creating 
+ Container pgbench-backend Created 
+ Container pgbench-simulator Creating 
+ Container pgbench-exporter-pgrust Recreated 
+ Container pgbench-simulator Created 
+ Container pgbench-db-pgrust Starting 
+ Container pgbench-db-pgrust Started 
+ Container pgbench-db-pgrust Waiting 
+ Container pgbench-db-pgrust Healthy 
+ Container pgbench-init-pgrust Starting 
+ Container pgbench-init-pgrust Started 
+ Container pgbench-init-pgrust Waiting 
+ Container pgbench-init-pgrust Exited 
+ Container pgbench-backend Starting 
+ Container pgbench-exporter-pgrust Starting 
+ Container pgbench-backend Started 
+ Container pgbench-backend Waiting 
+ Container pgbench-exporter-pgrust Started 
+ Container pgbench-backend Healthy 
+ Container pgbench-simulator Starting 
+ Container pgbench-simulator Started 
+[2026-11-29 08:59:13] simulação em andamento — acompanhe em http://localhost:3000 (logs: docker logs -f pgbench-simulator)
+[2026-11-29 10:59:15] simulador terminou (exit=0). Resumo do k6:
+bank   [ 100% ] 0000/0759 VUs  1h59m55.8s/2h0m0s  003.53 iters/s
+
+running (1h59m56.9s), 0000/0759 VUs, 2267291 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0759 VUs  1h59m56.8s/2h0m0s  002.73 iters/s
+
+running (1h59m57.9s), 0000/0759 VUs, 2267293 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0759 VUs  1h59m57.8s/2h0m0s  002.03 iters/s
+
+running (1h59m58.9s), 0000/0759 VUs, 2267295 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0759 VUs  1h59m58.8s/2h0m0s  000.65 iters/s
+
+running (1h59m59.9s), 0000/0759 VUs, 2267295 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0759 VUs  1h59m59.8s/2h0m0s  000.65 iters/s
+
+running (2h00m00.2s), 0000/0759 VUs, 2267295 complete and 0 interrupted iterations
+bank ✓ [ 100% ] 0000/0759 VUs  2h0m0s  000.65 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2267295 314.894047/s
+    checks_succeeded...: 100.00% 2267295 out of 2267295
+    checks_failed......: 0.00%   0 out of 2267295
+
+    ✓ account 200
+    ✓ top 200
+    ✓ transfer 200
+    ✓ tpcb 200
+    ✓ branch 200
+    ✓ stats 200
+    ✓ history 200
+
+    HTTP
+    http_req_duration..............: avg=5.34ms min=190.86µs med=1.16ms p(90)=5.79ms p(95)=8.6ms p(99)=32.85ms max=3.25s
+      { expected_response:true }...: avg=5.34ms min=190.86µs med=1.16ms p(90)=5.79ms p(95)=8.6ms p(99)=32.85ms max=3.25s
+    http_req_failed................: 0.00%   0 out of 2267296
+    http_reqs......................: 2267296 314.894186/s
+
+    EXECUTION
+    dropped_iterations.............: 704     0.097775/s
+    iteration_duration.............: avg=5.54ms min=261.35µs med=1.47ms p(90)=6.14ms p(95)=8.8ms p(99)=33.18ms max=3.25s
+    iterations.....................: 2267295 314.894047/s
+    vus............................: 0       min=0            max=724
+    vus_max........................: 759     min=100          max=759
+
+    NETWORK
+    data_received..................: 301 MB  42 kB/s
+    data_sent......................: 280 MB  39 kB/s
+
+
+
+
+running (2h00m00.2s), 0000/0759 VUs, 2267295 complete and 0 interrupted iterations
+bank ✓ [ 100% ] 0000/0759 VUs  2h0m0s  000.65 iters/s
+[2026-11-29 10:59:15] parando banco, backend e exporter de pgrust (monitoramento continua de pé)
+ Container pgbench-backend Stopping 
+ Container pgbench-exporter-pgrust Stopping 
+ Container pgbench-exporter-pgrust Stopped 
+ Container pgbench-backend Stopped 
+ Container pgbench-db-pgrust Stopping 
+ Container pgbench-db-pgrust Stopped 
+[2026-11-29 10:59:17] pronto
+[2026-11-29 11:04:17] subindo monitoramento
+ Container pgbench-grafana Running 
+ Container pgbench-prometheus Running 
+ Container pgbench-cadvisor Running 
+ Container pgbench-renderer Running 
+[2026-11-29 11:04:17] parando experimento anterior (pgrust), se existir
+Going to remove pgbench-simulator, pgbench-backend, pgbench-exporter-pgrust, pgbench-init-pgrust
+[2026-11-29 11:04:17] subindo postgres + init (pgbench -i) + backend + simulador
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 539B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#6 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#7 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 806B done
+#8 DONE 0.0s
+
+#9 [stage-1 3/7] WORKDIR /app
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 5/6] COPY src ./src
+#11 CACHED
+
+#12 [build 4/6] RUN mvn -B -q dependency:go-offline
+#12 CACHED
+
+#13 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#13 CACHED
+
+#14 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#14 CACHED
+
+#15 [build 3/6] COPY pom.xml .
+#15 CACHED
+
+#16 [build 6/6] RUN mvn -B -q package -DskipTests
+#16 CACHED
+
+#17 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#17 CACHED
+
+#18 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:a01aaaf888a93308c79b5d26ddfed7a6f8e5d7bfb15ac9ed96f134c5257e460f done
+#20 exporting config sha256:7ca9ee450e8297a5a9dde5b73127db71c821d326c0011f1a127eab28a851a95e done
+#20 exporting attestation manifest sha256:c055a1047a35c5def3252b11d53e5f5d00f9f0e39952f06193fcc0aaeb9ef29f 0.0s done
+#20 exporting manifest list sha256:318499ec3e524eb6fa42b238dbb3929f0b8199676c9e49894f6ba9b47f0606c9
+#20 exporting manifest list sha256:318499ec3e524eb6fa42b238dbb3929f0b8199676c9e49894f6ba9b47f0606c9 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest 0.0s done
+#20 DONE 0.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+ Container pgbench-db-postgres Recreate 
+ Container pgbench-db-postgres Recreated 
+ Container pgbench-init-postgres Creating 
+ Container pgbench-init-postgres Created 
+ Container pgbench-backend Creating 
+ Container pgbench-exporter-postgres Creating 
+ Container pgbench-exporter-postgres Created 
+ Container pgbench-backend Created 
+ Container pgbench-simulator Creating 
+ Container pgbench-simulator Created 
+ Container pgbench-db-postgres Starting 
+ Container pgbench-db-postgres Started 
+ Container pgbench-db-postgres Waiting 
+ Container pgbench-db-postgres Healthy 
+ Container pgbench-init-postgres Starting 
+ Container pgbench-init-postgres Started 
+ Container pgbench-init-postgres Waiting 
+ Container pgbench-init-postgres Exited 
+ Container pgbench-exporter-postgres Starting 
+ Container pgbench-backend Starting 
+ Container pgbench-exporter-postgres Started 
+ Container pgbench-backend Started 
+ Container pgbench-backend Waiting 
+ Container pgbench-backend Healthy 
+ Container pgbench-simulator Starting 
+ Container pgbench-simulator Started 
+[2026-11-29 11:04:29] simulação em andamento — acompanhe em http://localhost:3000 (logs: docker logs -f pgbench-simulator)

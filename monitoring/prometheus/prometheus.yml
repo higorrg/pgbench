@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Backend Quarkus: latência HTTP, histograma das operações SQL, pool, JVM
+  - job_name: backend
+    metrics_path: /q/metrics
+    static_configs:
+      - targets: ["backend:8080"]
+
+  # Uso de recursos de cada container (CPU, memória, IO de disco, rede)
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # Só nos interessam os containers do experimento
+      - source_labels: [name]
+        regex: "pgbench-.*"
+        action: keep
+      # db_target=pgrust|postgres para os containers de banco
+      - source_labels: [name]
+        regex: "pgbench-db-(.*)"
+        target_label: db_target
+        replacement: "$1"
+
+  # Estatísticas internas do banco (pg_stat_database, conexões, ...)
+  # (um exporter por banco; só o do experimento em execução fica "up")
+  - job_name: postgres-exporter
+    static_configs:
+      - targets: ["pgbench-exporter-pgrust:9187"]
+        labels: { db_target: pgrust }
+      - targets: ["pgbench-exporter-postgres:9187"]
+        labels: { db_target: postgres }
+
+  # Métricas internas do InterSystems IRIS (endpoint nativo /api/monitor/metrics)
+  - job_name: iris
+    metrics_path: /api/monitor/metrics
+    static_configs:
+      - targets: ["pgbench-db-iris:52773"]
+        labels: { db_target: iris }

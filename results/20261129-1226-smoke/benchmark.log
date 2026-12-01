@@ -1,0 +1,694 @@
+[2026-11-29 12:26:00] verificando pré-requisitos
+[2026-11-29 12:26:00] baixando imagens (sequencialmente)
+[2026-11-29 12:26:01] compilando o backend
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 539B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#6 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#7 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 34.17kB done
+#8 DONE 0.0s
+
+#9 [build 6/6] RUN mvn -B -q package -DskipTests
+#9 CACHED
+
+#10 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#10 CACHED
+
+#11 [build 5/6] COPY src ./src
+#11 CACHED
+
+#12 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-1 3/7] WORKDIR /app
+#13 CACHED
+
+#14 [build 2/6] WORKDIR /src
+#14 CACHED
+
+#15 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#15 CACHED
+
+#16 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#16 CACHED
+
+#17 [build 3/6] COPY pom.xml .
+#17 CACHED
+
+#18 [build 4/6] RUN mvn -B -q dependency:go-offline
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:523c720f656ca600ec5297267c6cd1dc82dcd9ec20afd043b207905d4f47bd93 0.0s done
+#20 exporting config sha256:dc53ebbe1ed4cb192d624ef9b3b7f3b6b57bd53bd567f35b935b271d60f6cdc0 0.0s done
+#20 exporting attestation manifest sha256:949c97ed7189b21a9a59160b4c7d31c471a6af7ae5cd5324745e3f0dd22bfefc 0.0s done
+#20 exporting manifest list sha256:c874161f57632a446529528056552fdd16b4aac007256c557e8e387a282e89dd 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest
+#20 unpacking to docker.io/library/pgbench-backend:latest done
+#20 DONE 0.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+[2026-11-29 12:26:02] clean slate: removendo containers e volumes do laboratório
+[2026-11-29 12:26:03] subindo monitoramento
+ Network pgbench-lab_lab Creating 
+ Volume pgbench-lab_prometheus-data Creating 
+ Volume pgbench-lab_grafana-data Creating 
+ Volume pgbench-lab_prometheus-data Created 
+ Volume pgbench-lab_grafana-data Created 
+ Network pgbench-lab_lab Created 
+ Container pgbench-cadvisor Creating 
+ Container pgbench-prometheus Creating 
+ Container pgbench-renderer Creating 
+ Container pgbench-renderer Created 
+ Container pgbench-prometheus Created 
+ Container pgbench-grafana Creating 
+ Container pgbench-cadvisor Created 
+ Container pgbench-grafana Created 
+ Container pgbench-cadvisor Starting 
+ Container pgbench-prometheus Starting 
+ Container pgbench-renderer Starting 
+ Container pgbench-cadvisor Started 
+ Container pgbench-prometheus Started 
+ Container pgbench-renderer Started 
+ Container pgbench-grafana Starting 
+ Container pgbench-grafana Started 
+[2026-11-29 12:26:16] === rodada: pgrust ===
+[2026-11-29 12:26:16] subindo monitoramento
+ Container pgbench-prometheus Running 
+ Container pgbench-renderer Running 
+ Container pgbench-cadvisor Running 
+ Container pgbench-grafana Running 
+[2026-11-29 12:26:16] parando qualquer experimento anterior
+[2026-11-29 12:26:16] subindo pgrust (pool=8) + carga do dataset + backend + simulador
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 539B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#6 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#7 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 930B done
+#8 DONE 0.0s
+
+#9 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#9 CACHED
+
+#10 [stage-1 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [build 2/6] WORKDIR /src
+#11 CACHED
+
+#12 [build 4/6] RUN mvn -B -q dependency:go-offline
+#12 CACHED
+
+#13 [build 6/6] RUN mvn -B -q package -DskipTests
+#13 CACHED
+
+#14 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#15 CACHED
+
+#16 [build 5/6] COPY src ./src
+#16 CACHED
+
+#17 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#17 CACHED
+
+#18 [build 3/6] COPY pom.xml .
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:523c720f656ca600ec5297267c6cd1dc82dcd9ec20afd043b207905d4f47bd93 done
+#20 exporting config sha256:dc53ebbe1ed4cb192d624ef9b3b7f3b6b57bd53bd567f35b935b271d60f6cdc0 done
+#20 exporting attestation manifest sha256:117d717e6fd6d95eb2f1a1326ddbe0a47bd2e99dcc2d7b32e7d3624c6f290505 0.0s done
+#20 exporting manifest list sha256:46845864a0233901fc0badf7956756ebb38114d1ceb9612ab3bf539d55c66ec3 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest done
+#20 DONE 0.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+ Volume pgbench-lab_pgrust-data Creating 
+ Volume pgbench-lab_pgrust-data Created 
+ Container pgbench-db-pgrust Creating 
+ Container pgbench-db-pgrust Created 
+ Container pgbench-init-pgrust Creating 
+ Container pgbench-init-pgrust Created 
+ Container pgbench-backend Creating 
+ Container pgbench-exporter-pgrust Creating 
+ Container pgbench-exporter-pgrust Created 
+ Container pgbench-backend Created 
+ Container pgbench-simulator Creating 
+ Container pgbench-simulator Created 
+ Container pgbench-db-pgrust Starting 
+ Container pgbench-db-pgrust Started 
+ Container pgbench-db-pgrust Waiting 
+ Container pgbench-db-pgrust Healthy 
+ Container pgbench-init-pgrust Starting 
+ Container pgbench-init-pgrust Started 
+ Container pgbench-init-pgrust Waiting 
+ Container pgbench-init-pgrust Exited 
+ Container pgbench-backend Starting 
+ Container pgbench-exporter-pgrust Starting 
+ Container pgbench-backend Started 
+ Container pgbench-backend Waiting 
+ Container pgbench-exporter-pgrust Started 
+ Container pgbench-backend Healthy 
+ Container pgbench-simulator Starting 
+ Container pgbench-simulator Started 
+[2026-11-29 12:26:32] simulação em andamento — acompanhe em http://localhost:3000 (logs: docker logs -f pgbench-simulator)
+[2026-11-29 12:32:33] simulador terminou (exit=0). Resumo do k6:
+running (5m55.0s), 0000/0100 VUs, 113171 complete and 0 interrupted iterations
+bank   [  99% ] 0000/0100 VUs  5m54.8s/6m0s  087.27 iters/s
+
+running (5m56.0s), 0001/0100 VUs, 113249 complete and 0 interrupted iterations
+bank   [  99% ] 0001/0100 VUs  5m55.8s/6m0s  070.59 iters/s
+
+running (5m57.0s), 0000/0100 VUs, 113312 complete and 0 interrupted iterations
+bank   [  99% ] 0000/0100 VUs  5m56.8s/6m0s  054.01 iters/s
+
+running (5m58.0s), 0000/0100 VUs, 113358 complete and 0 interrupted iterations
+bank   [  99% ] 0000/0100 VUs  5m57.8s/6m0s  037.19 iters/s
+
+running (5m59.0s), 0001/0100 VUs, 113386 complete and 0 interrupted iterations
+bank   [ 100% ] 0001/0100 VUs  5m58.8s/6m0s  020.41 iters/s
+
+running (6m00.0s), 0000/0100 VUs, 113399 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0100 VUs  5m59.8s/6m0s  002.89 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 113399  314.823982/s
+    checks_succeeded...: 100.00% 113399 out of 113399
+    checks_failed......: 0.00%   0 out of 113399
+
+    ✓ branch 200
+    ✓ tpcb 200
+    ✓ transfer 200
+    ✓ account 200
+    ✓ history 200
+    ✓ stats 200
+    ✓ top 200
+
+    HTTP
+    http_req_duration..............: avg=2.11ms min=193.77µs med=1.02ms p(90)=3.98ms p(95)=6.25ms p(99)=18.24ms max=194.13ms
+      { expected_response:true }...: avg=2.11ms min=193.77µs med=1.02ms p(90)=3.98ms p(95)=6.25ms p(99)=18.24ms max=194.13ms
+    http_req_failed................: 0.00%  0 out of 113400
+    http_reqs......................: 113400 314.826758/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.28ms min=264.04µs med=1.28ms p(90)=4.27ms p(95)=6.64ms p(99)=18.49ms max=92.79ms 
+    iterations.....................: 113399 314.823982/s
+    vus............................: 0      min=0           max=3  
+    vus_max........................: 100    min=100         max=100
+
+    NETWORK
+    data_received..................: 15 MB  41 kB/s
+    data_sent......................: 14 MB  39 kB/s
+
+
+
+
+running (6m00.2s), 0000/0100 VUs, 113399 complete and 0 interrupted iterations
+bank ✓ [ 100% ] 0000/0100 VUs  6m0s  002.89 iters/s
+[2026-11-29 12:32:33] parando banco e backend de pgrust (monitoramento continua de pé)
+ Container pgbench-exporter-pgrust Stopping 
+ Container pgbench-backend Stopping 
+ Container pgbench-exporter-pgrust Stopped 
+ Container pgbench-backend Stopped 
+ Container pgbench-db-pgrust Stopping 
+ Container pgbench-db-pgrust Stopped 
+[2026-11-29 12:32:34] pronto
+[2026-11-29 12:32:34] === pgrust terminou (exit=0) ===
+[2026-11-29 12:32:34] pausa de 30s entre rodadas
+[2026-11-29 12:33:04] === rodada: postgres ===
+[2026-11-29 12:33:04] subindo monitoramento
+ Container pgbench-renderer Running 
+ Container pgbench-cadvisor Running 
+ Container pgbench-prometheus Running 
+ Container pgbench-grafana Running 
+[2026-11-29 12:33:04] parando qualquer experimento anterior
+Going to remove pgbench-simulator, pgbench-backend, pgbench-exporter-pgrust, pgbench-init-pgrust
+[2026-11-29 12:33:05] subindo postgres (pool=8) + carga do dataset + backend + simulador
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 539B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#6 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#7 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 930B done
+#8 DONE 0.0s
+
+#9 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#9 CACHED
+
+#10 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [build 3/6] COPY pom.xml .
+#11 CACHED
+
+#12 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#12 CACHED
+
+#13 [stage-1 3/7] WORKDIR /app
+#13 CACHED
+
+#14 [build 5/6] COPY src ./src
+#14 CACHED
+
+#15 [build 6/6] RUN mvn -B -q package -DskipTests
+#15 CACHED
+
+#16 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#16 CACHED
+
+#17 [build 2/6] WORKDIR /src
+#17 CACHED
+
+#18 [build 4/6] RUN mvn -B -q dependency:go-offline
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:523c720f656ca600ec5297267c6cd1dc82dcd9ec20afd043b207905d4f47bd93 done
+#20 exporting config sha256:dc53ebbe1ed4cb192d624ef9b3b7f3b6b57bd53bd567f35b935b271d60f6cdc0 done
+#20 exporting attestation manifest sha256:3e7771d38df142cf017931b84bf2a30bea3fdf3e7c9cd0de59830148db486866 0.0s done
+#20 exporting manifest list sha256:9fbf590a519e9249c036c42b7a0a9f90fa0853dfa2942b9d8479f73027bdde14
+#20 exporting manifest list sha256:9fbf590a519e9249c036c42b7a0a9f90fa0853dfa2942b9d8479f73027bdde14 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest 0.0s done
+#20 DONE 0.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+ Volume pgbench-lab_postgres-data Creating 
+ Volume pgbench-lab_postgres-data Created 
+ Container pgbench-db-postgres Creating 
+ Container pgbench-db-postgres Created 
+ Container pgbench-init-postgres Creating 
+ Container pgbench-init-postgres Created 
+ Container pgbench-backend Creating 
+ Container pgbench-exporter-postgres Creating 
+ Container pgbench-exporter-postgres Created 
+ Container pgbench-backend Created 
+ Container pgbench-simulator Creating 
+ Container pgbench-simulator Created 
+ Container pgbench-db-postgres Starting 
+ Container pgbench-db-postgres Started 
+ Container pgbench-db-postgres Waiting 
+ Container pgbench-db-postgres Healthy 
+ Container pgbench-init-postgres Starting 
+ Container pgbench-init-postgres Started 
+ Container pgbench-init-postgres Waiting 
+ Container pgbench-init-postgres Exited 
+ Container pgbench-backend Starting 
+ Container pgbench-exporter-postgres Starting 
+ Container pgbench-backend Started 
+ Container pgbench-backend Waiting 
+ Container pgbench-exporter-postgres Started 
+ Container pgbench-backend Healthy 
+ Container pgbench-simulator Starting 
+ Container pgbench-simulator Started 
+[2026-11-29 12:33:18] simulação em andamento — acompanhe em http://localhost:3000 (logs: docker logs -f pgbench-simulator)
+[2026-11-29 12:39:19] simulador terminou (exit=0). Resumo do k6:
+bank   [  99% ] 0000/0378 VUs  5m54.8s/6m0s  086.31 iters/s
+
+running (5m56.0s), 0001/0378 VUs, 112855 complete and 0 interrupted iterations
+bank   [  99% ] 0001/0378 VUs  5m55.8s/6m0s  069.64 iters/s
+
+running (5m57.0s), 0000/0378 VUs, 112917 complete and 0 interrupted iterations
+bank   [  99% ] 0000/0378 VUs  5m56.8s/6m0s  053.07 iters/s
+
+running (5m58.0s), 0000/0378 VUs, 112962 complete and 0 interrupted iterations
+bank   [  99% ] 0000/0378 VUs  5m57.8s/6m0s  036.29 iters/s
+
+running (5m59.0s), 0000/0378 VUs, 112990 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0378 VUs  5m58.8s/6m0s  019.57 iters/s
+
+running (6m00.0s), 0000/0378 VUs, 113001 complete and 0 interrupted iterations
+bank   [ 100% ] 0000/0378 VUs  5m59.8s/6m0s  002.89 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 113001  313.769178/s
+    checks_succeeded...: 100.00% 113001 out of 113001
+    checks_failed......: 0.00%   0 out of 113001
+
+    ✓ account 200
+    ✓ branch 200
+    ✓ tpcb 200
+    ✓ history 200
+    ✓ transfer 200
+    ✓ stats 200
+    ✓ top 200
+
+    HTTP
+    http_req_duration..............: avg=20.53ms min=199.97µs med=1.08ms p(90)=5.43ms p(95)=40.63ms p(99)=624.09ms max=1.75s
+      { expected_response:true }...: avg=20.53ms min=199.97µs med=1.08ms p(90)=5.43ms p(95)=40.63ms p(99)=624.09ms max=1.75s
+    http_req_failed................: 0.00%  0 out of 113002
+    http_reqs......................: 113002 313.771954/s
+
+    EXECUTION
+    dropped_iterations.............: 398    1.105124/s
+    iteration_duration.............: avg=20.7ms  min=285.73µs med=1.33ms p(90)=5.8ms  p(95)=40.81ms p(99)=624.45ms max=1.75s
+    iterations.....................: 113001 313.769178/s
+    vus............................: 0      min=0           max=320
+    vus_max........................: 378    min=100         max=378
+
+    NETWORK
+    data_received..................: 15 MB  41 kB/s
+    data_sent......................: 14 MB  39 kB/s
+
+
+
+
+running (6m00.1s), 0000/0378 VUs, 113001 complete and 0 interrupted iterations
+bank ✓ [ 100% ] 0000/0378 VUs  6m0s  002.89 iters/s
+[2026-11-29 12:39:19] parando banco e backend de postgres (monitoramento continua de pé)
+ Container pgbench-backend Stopping 
+ Container pgbench-exporter-postgres Stopping 
+ Container pgbench-exporter-postgres Stopped 
+ Container pgbench-backend Stopped 
+ Container pgbench-db-postgres Stopping 
+ Container pgbench-db-postgres Stopped 
+[2026-11-29 12:39:20] pronto
+[2026-11-29 12:39:20] === postgres terminou (exit=0) ===
+[2026-11-29 12:39:20] pausa de 30s entre rodadas
+[2026-11-29 12:39:50] === rodada: iris ===
+[2026-11-29 12:39:50] subindo monitoramento
+ Container pgbench-cadvisor Running 
+ Container pgbench-prometheus Running 
+ Container pgbench-renderer Running 
+ Container pgbench-grafana Running 
+[2026-11-29 12:39:51] parando qualquer experimento anterior
+Going to remove pgbench-simulator, pgbench-backend, pgbench-exporter-postgres, pgbench-init-postgres
+[2026-11-29 12:39:51] subindo iris (pool=8) + carga do dataset + backend + simulador
+ Image pgbench-backend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 694B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.10-eclipse-temurin-25
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#7 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88
+#7 resolve docker.io/library/maven:3.10-eclipse-temurin-25@sha256:4ed0327629de542aefd6ea9fd5da0c52e80143bf8405e5dc32ac2bde55d70d88 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/7] FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+#8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 930B done
+#6 DONE 0.0s
+
+#9 [stage-1 5/7] COPY --from=build /src/target/quarkus-app/*.jar ./
+#9 CACHED
+
+#10 [build 5/6] COPY src ./src
+#10 CACHED
+
+#11 [build 6/6] RUN mvn -B -q package -DskipTests
+#11 CACHED
+
+#12 [stage-1 4/7] COPY --from=build /src/target/quarkus-app/lib/ ./lib/
+#12 CACHED
+
+#13 [build 4/6] RUN mvn -B -q dependency:go-offline
+#13 CACHED
+
+#14 [build 2/6] WORKDIR /src
+#14 CACHED
+
+#15 [stage-1 6/7] COPY --from=build /src/target/quarkus-app/app/ ./app/
+#15 CACHED
+
+#16 [build 3/6] COPY pom.xml .
+#16 CACHED
+
+#17 [stage-1 2/7] RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [stage-1 3/7] WORKDIR /app
+#18 CACHED
+
+#19 [stage-1 7/7] COPY --from=build /src/target/quarkus-app/quarkus/ ./quarkus/
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:814d2d0ac6496d1d3e4f24f23390ef7c9dc46edaf4ca465ee68b2fe7197b6136 0.0s done
+#20 exporting config sha256:800fb24a0377c0e4c662e0702901625cae858878860ef8f7d418c60ee6f81f08 0.0s done
+#20 exporting attestation manifest sha256:b5e57bb7da629b668fafb7decc308e685ec244c437124c347f4d0c487f3149a6
+#20 exporting attestation manifest sha256:b5e57bb7da629b668fafb7decc308e685ec244c437124c347f4d0c487f3149a6 0.0s done
+#20 exporting manifest list sha256:da1450c32a9c18fcaeed05344612f2acd2823b702ceece5506c4d008f0bd717f 0.0s done
+#20 naming to docker.io/library/pgbench-backend:latest done
+#20 unpacking to docker.io/library/pgbench-backend:latest done
+#20 DONE 0.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pgbench-backend:latest Built 
+ Volume pgbench-lab_iris-data Creating 
+ Volume pgbench-lab_iris-data Created 
+ Container pgbench-init-iris Creating 
+ Container pgbench-init-iris Created 
+ Container pgbench-db-iris Creating 
+ Container pgbench-db-iris Created 
+ Container pgbench-backend-iris Creating 
+ Container pgbench-backend-iris Created 
+ Container pgbench-simulator Creating 
+ Container pgbench-simulator Created 
+ Container pgbench-init-iris Starting 
+ Container pgbench-init-iris Started 
+ Container pgbench-init-iris Waiting 
+ Container pgbench-init-iris Exited 
+ Container pgbench-db-iris Starting 
+ Container pgbench-db-iris Started 
+ Container pgbench-db-iris Waiting 
+ Container pgbench-db-iris Healthy 
+ Container pgbench-backend-iris Starting 
+ Container pgbench-backend-iris Started 
+ Container pgbench-backend-iris Waiting 
+ Container pgbench-backend-iris Healthy 
+ Container pgbench-simulator Starting 
+ Container pgbench-simulator Started 
+[2026-11-29 12:40:25] simulação em andamento — acompanhe em http://localhost:3000 (logs: docker logs -f pgbench-simulator)
+[2026-11-29 12:46:29] simulador terminou (exit=0). Resumo do k6:
+
+running (6m01.0s), 0333/1000 VUs, 53336 complete and 0 interrupted iterations
+bank ↓ [ 100% ] 0413/1000 VUs  6m0s  002.89 iters/s
+
+running (6m02.0s), 0234/1000 VUs, 53435 complete and 0 interrupted iterations
+bank ↓ [ 100% ] 0413/1000 VUs  6m0s  002.89 iters/s
+
+running (6m03.0s), 0009/1000 VUs, 53660 complete and 0 interrupted iterations
+bank ↓ [ 100% ] 0413/1000 VUs  6m0s  002.89 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=1.51%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 53669  147.774564/s
+    checks_succeeded...: 98.48% 52856 out of 53669
+    checks_failed......: 1.51%  813 out of 53669
+
+    ✗ account 200
+      ↳  98% — ✓ 23923 / ✗ 350
+    ✗ transfer 200
+      ↳  98% — ✓ 4268 / ✗ 74
+    ✗ tpcb 200
+      ↳  98% — ✓ 15777 / ✗ 233
+    ✗ stats 200
+      ↳  98% — ✓ 972 / ✗ 11
+    ✗ top 200
+      ↳  97% — ✓ 1016 / ✗ 24
+    ✗ branch 200
+      ↳  98% — ✓ 4283 / ✗ 77
+    ✗ history 200
+      ↳  98% — ✓ 2617 / ✗ 44
+
+    HTTP
+    http_req_duration..............: avg=6.21s min=665.33µs med=6.19s p(90)=8.95s p(95)=9.56s p(99)=10s   max=12.39s
+      { expected_response:true }...: avg=6.15s min=665.33µs med=6.13s p(90)=8.82s p(95)=9.32s p(99)=9.93s max=12.39s
+    http_req_failed................: 1.51%  813 out of 53670
+    http_reqs......................: 53670  147.777317/s
+
+    EXECUTION
+    dropped_iterations.............: 59730  164.463185/s
+    iteration_duration.............: avg=6.21s min=806.6µs  med=6.19s p(90)=8.95s p(95)=9.56s p(99)=10s   max=12.39s
+    iterations.....................: 53669  147.774564/s
+    vus............................: 9      min=0            max=1000
+    vus_max........................: 1000   min=100          max=1000
+
+    NETWORK
+    data_received..................: 7.0 MB 19 kB/s
+    data_sent......................: 6.6 MB 18 kB/s
+
+
+
+
+running (6m03.2s), 0000/1000 VUs, 53669 complete and 0 interrupted iterations
+bank ✓ [ 100% ] 0000/1000 VUs  6m0s  002.89 iters/s
+[2026-11-29 12:46:29] parando banco e backend de iris (monitoramento continua de pé)
+ Container pgbench-backend-iris Stopping 
+ Container pgbench-backend-iris Stopped 
+ Container pgbench-db-iris Stopping 
+ Container pgbench-db-iris Stopped 
+[2026-11-29 12:46:35] pronto
+[2026-11-29 12:46:35] === iris terminou (exit=0) ===
+[2026-11-29 12:46:55] resumo numérico (Prometheus)
+| métrica | pgrust | postgres | iris |
+|---|---:|---:|---:|
+| pool | 8 | 8 | 8 |
+| minutes | 6.0 | 6.0 | 6.1 |
+| k6_exit | 0 | 0 | 0 |
+| http_p50_ms | 0.824 | 0.874 | 6709.833 |
+| http_p95_ms | 6.514 | 43.647 | 9798.135 |
+| http_p99_ms | 18.574 | 622.622 | 10000.0 |
+| http_p999_ms | 41.612 | 975.327 | 10000.0 |
+| requests | 113506.504 | 113408.159 | 53681.076 |
+| rps_avg | 314.422 | 314.15 | 147.475 |
+| error_pct | 0.0 | 0.0 | 1.498 |
+| db_cpu_avg_cores | 0.498 | 0.581 | 1.815 |
+| db_cpu_p95_cores | 0.562 | 0.845 | 2.001 |
+| db_cpu_max_cores | 0.564 | 0.854 | 2.002 |
+| db_cpu_core_hours | 0.053 | 0.061 | 0.198 |
+| db_mem_avg_mb | 430.228 | 197.208 | 541.294 |
+| db_mem_max_mb | 477.606 | 202.06 | 553.21 |
+| db_mem_first10m_mb | 419.197 | 189.391 | 514.157 |
+| db_mem_last10m_mb | 419.197 | 189.391 | 514.157 |
+
+[2026-11-29 12:46:55] exportando gráficos executivos (PNG)
+  results/20261129-1226-smoke/png/latencia-http-por-percentil.png
+  results/20261129-1226-smoke/png/cpu-do-banco-cores.png
+  results/20261129-1226-smoke/png/memoria-do-banco-working-set.png
+  results/20261129-1226-smoke/png/das-requisicoes-respondidas-em-ate.png
+  results/20261129-1226-smoke/png/latencia-sql-p99-por-operacao.png
+  results/20261129-1226-smoke/png/cpu-total-consumida-corehora.png
+  results/20261129-1226-smoke/png/vazao-media-atendida-req-s.png
+  results/20261129-1226-smoke/png/taxa-de-erro-http-5xx.png
+[2026-11-29 12:47:47] concluído: results/20261129-1226-smoke
+[2026-11-29 12:47:47] dashboard da rodada: http://localhost:3000/d/pgbench-lab?from=1795965932000&to=1795967249000

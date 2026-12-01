@@ -1,0 +1,291 @@
+# Experimento: pgrust x PostgreSQL oficial x InterSystems IRIS sob a mesma carga (backend Quarkus + k6)
+#
+#   ./experiment.sh pgrust     # roda 2h contra o pgrust
+#   ./experiment.sh postgres   # roda 2h contra o postgres oficial
+#   ./experiment.sh iris       # roda 2h contra o InterSystems IRIS 2026.1 Community
+#
+# Monitoramento (sem profile, sobe sempre): prometheus, grafana, renderer, cadvisor
+# Bancos (profiles mutuamente exclusivos): db-pgrust | db-postgres | db-iris
+# Todos recebem o alias de rede "db", então o backend não muda entre experimentos.
+
+name: pgbench-lab
+
+x-db-common: &db-common
+  environment:
+    POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+  ports:
+    - "${DB_HOST_PORT:-55432}:5432"
+  shm_size: 1g
+  # Limites idênticos para os dois bancos: comparação justa
+  cpus: ${DB_CPUS:-2}
+  mem_limit: ${DB_MEMORY:-2g}
+  memswap_limit: ${DB_MEMORY:-2g}
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -h localhost"]
+    interval: 2s
+    timeout: 3s
+    retries: 60
+  networks:
+    lab:
+      aliases: [db]
+
+x-exporter-common: &exporter-common
+  image: prometheuscommunity/postgres-exporter:v0.20.1
+  environment:
+    DATA_SOURCE_URI: "db:5432/pgbench?sslmode=disable"
+    DATA_SOURCE_USER: postgres
+    DATA_SOURCE_PASS: ${DB_PASSWORD:-secret}
+  networks: [lab]
+
+x-init-common: &init-common
+  image: postgres:18.7
+  entrypoint: ["sh", "/init/init.sh"]
+  environment:
+    DB_PASSWORD: ${DB_PASSWORD:-secret}
+    PGBENCH_SCALE: ${PGBENCH_SCALE:-10}
+  volumes:
+    - ./db-init:/init:ro
+  networks: [lab]
+  restart: "no"
+
+services:
+  # ------------------------------------------------------------------ bancos
+  db-pgrust:
+    <<: *db-common
+    profiles: [pgrust]
+    image: malisper/pgrust:v0.4-beta
+    container_name: pgbench-db-pgrust
+    volumes:
+      - pgrust-data:/var/lib/postgresql/data
+
+  db-postgres:
+    <<: *db-common
+    profiles: [postgres]
+    image: postgres:18.7
+    container_name: pgbench-db-postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  db-iris:
+    profiles: [iris]
+    image: intersystems/iris-community:2026.1
+    container_name: pgbench-db-iris
+    # Define a senha dos usuários predefinidos (_SYSTEM etc.) na primeira inicialização
+    entrypoint: ["/bin/sh", "-c", "printf '%s' \"$$IRIS_PASSWORD\" > /tmp/pwd && exec /tini -- /iris-main --password-file /tmp/pwd"]
+    environment:
+      IRIS_PASSWORD: ${DB_PASSWORD:-secret}
+      ISC_CPF_MERGE_FILE: /iris-config/merge.cpf
+      ISC_DATA_DIRECTORY: /durable/iris
+    volumes:
+      - ./db-iris:/iris-config:ro
+      - iris-data:/durable
+    ports:
+      - "52773:52773"   # Management Portal: http://localhost:52773/csp/sys/UtilHome.csp
+    cpus: ${DB_CPUS:-2}
+    mem_limit: ${DB_MEMORY:-2g}
+    memswap_limit: ${DB_MEMORY:-2g}
+    depends_on:
+      iris-volume-init: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "/irisHealth.sh"]
+      interval: 3s
+      timeout: 10s
+      retries: 100
+    networks:
+      lab:
+        aliases: [db]
+
+  # O volume durável precisa pertencer ao usuário irisowner (uid 51773)
+  iris-volume-init:
+    profiles: [iris]
+    image: intersystems/iris-community:2026.1
+    container_name: pgbench-init-iris
+    user: root
+    entrypoint: ["sh", "-c", "chown 51773:51773 /durable"]
+    volumes:
+      - iris-data:/durable
+    restart: "no"
+    networks: [lab]
+
+  # Recria o dataset (pgbench -i) antes de cada experimento
+  init-pgrust:
+    <<: *init-common
+    profiles: [pgrust]
+    container_name: pgbench-init-pgrust
+    depends_on:
+      db-pgrust: { condition: service_healthy }
+
+  init-postgres:
+    <<: *init-common
+    profiles: [postgres]
+    container_name: pgbench-init-postgres
+    depends_on:
+      db-postgres: { condition: service_healthy }
+
+  exporter-pgrust:
+    <<: *exporter-common
+    profiles: [pgrust]
+    container_name: pgbench-exporter-pgrust
+    depends_on:
+      init-pgrust: { condition: service_completed_successfully }
+
+  exporter-postgres:
+    <<: *exporter-common
+    profiles: [postgres]
+    container_name: pgbench-exporter-postgres
+    depends_on:
+      init-postgres: { condition: service_completed_successfully }
+
+  # ------------------------------------------------------------------ app
+  backend:
+    build: ./backend
+    image: pgbench-backend:latest
+    container_name: pgbench-backend
+    profiles: [pgrust, postgres]
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-8}
+      PGBENCH_SCALE: ${PGBENCH_SCALE:-10}
+    ports:
+      - "8080:8080"
+    cpus: ${BACKEND_CPUS:-3}
+    mem_limit: 1g
+    depends_on:
+      init-pgrust: { condition: service_completed_successfully, required: false }
+      init-postgres: { condition: service_completed_successfully, required: false }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/q/health/ready || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+    networks: [lab]
+
+  # Mesmo backend, apontando para o IRIS via JDBC oficial. Como não há pgbench -i para o IRIS,
+  # o backend recria o schema e carrega o mesmo dataset na inicialização (PGBENCH_INIT_SCHEMA).
+  backend-iris:
+    build: ./backend
+    image: pgbench-backend:latest
+    container_name: pgbench-backend-iris
+    profiles: [iris]
+    environment:
+      DB_KIND: iris
+      PG_ACTIVE: "false"
+      IRIS_ACTIVE: "true"
+      DB_HOST: db
+      DB_PORT: 1972
+      DB_USER: _SYSTEM
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      # A licença Community limita a 8 conexões simultâneas
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-8}
+      PGBENCH_SCALE: ${PGBENCH_SCALE:-10}
+      PGBENCH_INIT_SCHEMA: "true"
+    cpus: ${BACKEND_CPUS:-3}
+    mem_limit: 1g
+    depends_on:
+      db-iris: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/q/health/ready || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 20m
+    networks:
+      lab:
+        aliases: [backend]
+
+  simulator:
+    image: grafana/k6:1.8.3
+    container_name: pgbench-simulator
+    profiles: [pgrust, postgres, iris]
+    command: ["run", "-o", "experimental-prometheus-rw", "/scripts/simulation.js"]
+    environment:
+      BASE_URL: http://backend:8080
+      TOTAL_MINUTES: ${TOTAL_MINUTES:-120}
+      BASE_RPS: ${BASE_RPS:-300}
+      PEAK_RPS: ${PEAK_RPS:-500}
+      PGBENCH_SCALE: ${PGBENCH_SCALE:-10}
+      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
+      K6_PROMETHEUS_RW_TREND_STATS: "p(50),p(95),p(99),avg,max"
+      K6_PROMETHEUS_RW_PUSH_INTERVAL: 5s
+    volumes:
+      - ./simulator:/scripts:ro
+    cpus: ${SIMULATOR_CPUS:-1.5}
+    depends_on:
+      backend: { condition: service_healthy, required: false }
+      backend-iris: { condition: service_healthy, required: false }
+    restart: "no"
+    networks: [lab]
+
+  # ------------------------------------------------------------------ monitoramento
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    container_name: pgbench-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks: [lab]
+
+  grafana:
+    image: grafana/grafana:12.4.16
+    container_name: pgbench-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/pgbench.json
+      # Exportar painéis como PNG (menu do painel > Share > Link > Render image)
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: pgbench-lab-renderer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus, renderer]
+    networks: [lab]
+
+  renderer:
+    image: grafana/grafana-image-renderer:v5.12.10
+    container_name: pgbench-renderer
+    environment:
+      AUTH_TOKEN: pgbench-lab-renderer
+    networks: [lab]
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    container_name: pgbench-cadvisor
+    privileged: true
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=5s
+      - --store_container_labels=false
+      - --disable_metrics=percpu,sched,tcp,udp,advtcp,hugetlb,referenced_memory,cpu_topology,resctrl
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks: [lab]
+
+networks:
+  lab: {}
+
+volumes:
+  pgrust-data: {}
+  postgres-data: {}
+  iris-data: {}
+  prometheus-data: {}
+  grafana-data: {}

@@ -1,0 +1,10 @@
+[config]
+# Cache de dados (global buffers) fixo em 512 MB de blocos de 8 KB e 64 MB para rotinas.
+# Sem isso o IRIS dimensiona pela memória do host (7,8 GB) e ultrapassa o limite de 2 GB do container.
+globals=0,0,512,0,0,0
+routines=64
+
+[Miscellaneous]
+# COMMIT espera a gravação do journal, equivalente a synchronous_commit=on do PostgreSQL.
+# O padrão do IRIS é 0 (commit retorna antes do journal ir para o disco).
+SynchCommit=1
