@@ -7,13 +7,25 @@ dataset do `pgbench`:
 * **PostgreSQL oficial** (`postgres:18.7`)
 * **InterSystems IRIS 2026.1 Community** (`intersystems/iris-community:2026.1`)
 
-```
-k6 (simulador, 2h por banco) ──HTTP──▶ backend Quarkus (Java 25) ──JDBC──▶ db (pgrust | postgres | iris)
-        │ remote-write              │ /q/metrics                     ▲
-        ▼                           ▼                                │ cAdvisor (CPU, memória, IO, rede)
-                 Prometheus  ◀──────┴── postgres-exporter / IRIS /api/monitor ┘
-                     │
-                  Grafana  (dashboard "pgbench lab — pgrust × postgres")
+```mermaid
+flowchart LR
+    k6["k6 (simulador, 2h por banco)"]
+    backend["backend Quarkus (Java 25)"]
+    db[("db (pgrust | postgres | iris)")]
+    exp["postgres-exporter / IRIS /api/monitor"]
+    cad["cAdvisor (CPU, memória, IO, rede)"]
+    prom["Prometheus"]
+    graf["Grafana (dashboard &quot;pgbench lab — pgrust × postgres&quot;)"]
+
+    k6 -- HTTP --> backend
+    backend -- JDBC --> db
+    k6 -- remote-write --> prom
+    backend -- /q/metrics --> prom
+    exp -. consulta .-> db
+    exp --> prom
+    cad -. monitora .-> db
+    cad --> prom
+    prom --> graf
 ```
 
 ## Como rodar
