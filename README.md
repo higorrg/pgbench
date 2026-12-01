@@ -9,22 +9,22 @@ dataset do `pgbench`:
 
 ```mermaid
 flowchart LR
-    k6["k6 (simulador, 2h por banco)"]
-    backend["backend Quarkus (Java 25)"]
-    db[("db (pgrust | postgres | iris)")]
-    exp["postgres-exporter / IRIS /api/monitor"]
-    cad["cAdvisor (CPU, memória, IO, rede)"]
+    k6["k6 - simulador, 2h por banco"]
+    backend["backend Quarkus - Java 25"]
+    db[("db - pgrust, postgres ou iris")]
+    exp["postgres-exporter e IRIS /api/monitor"]
+    cad["cAdvisor - CPU, memória, IO, rede"]
     prom["Prometheus"]
-    graf["Grafana (dashboard &quot;pgbench lab — pgrust × postgres&quot;)"]
+    graf["Grafana - dashboard pgbench lab"]
 
-    k6 -- HTTP --> backend
-    backend -- JDBC --> db
-    k6 -- remote-write --> prom
-    backend -- /q/metrics --> prom
-    exp -. consulta .-> db
-    exp --> prom
-    cad -. monitora .-> db
-    cad --> prom
+    k6 -->|"HTTP"| backend
+    backend -->|"JDBC"| db
+    k6 -->|"remote-write"| prom
+    backend -->|"métricas /q/metrics"| prom
+    exp -.->|"consulta"| db
+    exp -->|"métricas"| prom
+    cad -.->|"monitora"| db
+    cad -->|"métricas"| prom
     prom --> graf
 ```
 
